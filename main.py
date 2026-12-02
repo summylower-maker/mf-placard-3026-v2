@@ -11,6 +11,7 @@ def main():
     here = Path(__file__).resolve().parent
     raw = (here / "entry.txt").read_text(encoding="utf-8")
     # Normalize all line endings (CRLF and lone CR) to LF, then strip
+    # A single-line entry stays a single line: no extra blank lines added.
     # trailing blank lines so the output is exactly the entry plus one
     # trailing newline.
     text = raw.replace("\r\n", "\n").replace("\r", "\n").rstrip("\n")
